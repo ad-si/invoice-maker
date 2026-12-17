@@ -5,6 +5,15 @@
   assert.eq(add-zeros(1.2), "1.20")
 }
 
+#{ // print-amount()
+  assert.eq(maybe-reverse("a", "b", false), "a b")
+  assert.eq(maybe-reverse("a", "b", true), "b a")
+  assert.eq(maybe-reverse("a", "b", false, sep: "-"), "a-b")
+  assert.eq(maybe-reverse("a", "b", true, sep: "-"), "b-a")
+  assert.eq(maybe-reverse("a", "b", false, sep: ""), "ab")
+  assert.eq(maybe-reverse("a", "b", true, sep: ""), "ba")
+}
+
 #{// mod-97()
   // "DE89370400440532013000" rearranged & expanded
   // → "370400440532013000131489", which mod 97 must equal 1.

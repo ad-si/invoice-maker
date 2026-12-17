@@ -126,6 +126,14 @@
   )
 }
 
+#let maybe-reverse = (s1, s2, rev, sep: " ") => {
+  if rev {
+    s2 + sep + s1
+  } else {
+    s1 + sep + s2
+  }
+}
+
 #let TODO = box(
   inset: (x: 0.5em),
   outset: (y: 0.2em),
@@ -330,6 +338,7 @@
 #let invoice(
   language: "en",
   currency: "€",
+  currency-first: false,
   country: none,
   title: none,
   banner-image: none,
@@ -418,6 +427,7 @@
   if data != none {
     language = data.at("language", default: language)
     currency = data.at("currency", default: currency)
+    currency-first = data.at("currency-first", default: currency-first)
     country = data.at("country", default: t.country)
     title = data.at("title", default: title)
     banner-image = data.at("banner-image", default: banner-image)
@@ -646,18 +656,18 @@
     },
     if (discount-value != 0) or (vat != 0) {
       ([#t.subtotal:],
-      [#{add-zeros(cancel-neg * sub-total)} #currency])
+      [#maybe-reverse(add-zeros(cancel-neg * sub-total), currency, currency-first)])
     },
     if discount-value != 0 {
       (
         [#t.discount-of #discount-label
           #{if discount.reason != "" { "(" + discount.reason + ")" }}],
-        [-#add-zeros(cancel-neg * discount-value) #currency]
+        [-#maybe-reverse(add-zeros(cancel-neg * discount-value), currency, currency-first)]
       )
     },
     if not has-reverse-charge and (vat != 0) {
       ([#t.vat #{vat * 100} %:],
-        [#{add-zeros(cancel-neg * tax)} #currency]
+        [#maybe-reverse(add-zeros(cancel-neg * tax), currency, currency-first)]
       )
     },
     if (vat == 0) {([#t.no-vat], [ ])},
@@ -666,7 +676,7 @@
     },
     (
       [*#t.total*:],
-      [*#add-zeros(cancel-neg * total) #currency*]
+      [*#maybe-reverse(add-zeros(cancel-neg * total), currency, currency-first)*]
     ),
   )
   .filter(entry => entry != none)
