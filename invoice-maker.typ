@@ -717,12 +717,12 @@
         columns: (8em, auto),
         inset: (col, row) =>
           if col == 0 {
-            if row == 0 { (top: 1.2em, right: 0.6em, bottom: 0.6em) }
-            else { (top: 0.6em, right: 0.6em, bottom: 1.2em) }
+            if row == 0 { (top: 1.2em, right: 0.6em, bottom: 1.2em) }
+            else { (top: 0em, right: 0.6em, bottom: 1.2em) }
           }
           else {
-            if row == 0 { (top: 1.2em, right: 2em, bottom: 0.6em, left: 0.6em) }
-            else { (top: 0.6em, right: 2em, bottom: 1.2em, left: 0.6em) }
+            if row == 0 { (top: 1.2em, right: 2em, bottom: 1.2em, left: 0.6em) }
+            else { (top: 0em, right: 2em, bottom: 1.2em, left: 0.6em) }
           },
         align: (col, row) => (right,left,).at(col),
         table.hline(stroke: 0.5pt),
