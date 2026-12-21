@@ -727,7 +727,8 @@
         align: (col, row) => (right,left,).at(col),
         table.hline(stroke: 0.5pt),
         [#t.owner:], [*#biller.name*],
-        [#t.iban:], [*#biller.iban*],
+        ..if biller.iban != "" { ([#t.iban:], [*#biller.iban*]) }
+        else { () },
         table.hline(stroke: 0.5pt),
       )
     ]
